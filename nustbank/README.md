@@ -1,70 +1,72 @@
-# Getting Started with Create React App
+# NUST Bank Chatbot: frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+The React app for the NUST Bank chatbot: a chat tab for customers and a documents tab for bank staff. The backend, the diagrams of how it works and the API reference are in the [main README](../README.md).
 
-## Available Scripts
+## Running it
 
-In the project directory, you can run:
+The backend (`Rag_Part.ipynb`) must be running first.
 
-### `npm start`
+```bash
+npm install
+npm start
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+The app opens at `http://localhost:3000` and calls the backend at `http://localhost:8000`.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Configuration
 
-### `npm test`
+To call the backend at another address, such as an ngrok URL, copy `.env.example` to `.env`, set `REACT_APP_API_URL`, and restart `npm start`.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The backend only accepts browser requests from the origins in its `CORS_ORIGINS` setting (`http://localhost:3000` by default). If the app runs on another address, add that address there.
 
-### `npm run build`
+Some values mirror the backend's settings and should be changed together:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+| Frontend | Backend (`Rag_Part.ipynb`) |
+| --- | --- |
+| `HISTORY_LENGTH` in `ChatInterface.jsx` | `MAX_HISTORY_MESSAGES` |
+| `ALLOWED_EXTENSIONS` in `FileUpload.jsx` | `ALLOWED_EXTENSIONS` |
+| `MAX_FILE_BYTES` in `FileUpload.jsx` | `MAX_UPLOAD_BYTES` |
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Scripts
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Command | What it does |
+| --- | --- |
+| `npm start` | Development server with live reload |
+| `npm test` | Tests in watch mode (`CI=true npm test` runs them once) |
+| `npm run build` | Production build in `build/` |
 
-### `npm run eject`
+## How it's organised
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```text
+src/
+├── App.js                  # Routes: / for the chat, /files for documents, anything else shows the chat
+├── components/
+│   ├── ChatInterface.jsx   # Chat window: sends the last 6 messages as history, shows sources
+│   ├── FileUpload.jsx      # Admin key field and file picker; checks type and size before uploading
+│   └── Layout/             # Header and tabs
+├── contexts/AppContext.jsx # The conversation and the upload call, shared by both tabs
+├── pages/                  # ChatPage and FilesPage
+├── services/api.js         # Every request to the backend
+├── styles/
+└── setupTests.js           # Test setup (see below)
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- **The conversation** lives in `AppContext`, so it survives switching tabs. It is cleared when the page reloads.
+- **Errors** from the backend reach the user in plain words: `api.js` throws the server's `detail` message, or says the server couldn't be reached.
+- **The admin key** is kept in `sessionStorage` under `nustbank-admin-key`, so it lasts until the browser tab is closed.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Tests
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+There are 13 tests, written with React Testing Library:
 
-## Learn More
+| File | What it checks |
+| --- | --- |
+| `services/api.test.js` | Requests to the backend, the admin key header, and the error messages |
+| `components/FileUpload.test.jsx` | File type checks, the admin key prompt, and the success and error messages |
+| `components/ChatInterface.test.jsx` | Answers with their sources, history sent with follow-up questions, and the error message |
+| `App.test.js` | The app opens on the chat, and the conversation is kept when switching tabs |
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Two pieces of setup make the tests run:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- The `jest.moduleNameMapper` entry in `package.json` points `react-router-dom` at its CommonJS build. The Jest 27 that comes with `react-scripts` 5 can't follow React Router 7's package exports.
+- `setupTests.js` adds `TextEncoder` and `scrollIntoView`, which Jest's jsdom environment lacks.
