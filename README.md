@@ -121,7 +121,13 @@ The frontend application serves as the primary interface for user interaction an
    ```
 
 4. **Run notebook**
-   Run all the cells of notebook
+   Run all the cells of `Rag_Part.ipynb`. The configuration cell prints an **admin upload key**: the frontend needs it to add documents. To keep the same key between runs, set the `ADMIN_API_KEY` environment variable before starting.
+
+   The API only accepts browser requests from `http://localhost:3000`. If the frontend runs somewhere else, set `CORS_ORIGINS` to its address (several can be given, separated by commas).
+
+   To answer with the team's fine-tuned model instead of the base Phi-3.5, set `USE_FINETUNED_MODEL = True` in the model cell (needs a CUDA GPU).
+
+   If you have a `chromadb/` folder from an earlier run, delete it and upload your documents again, so they are re-indexed with the current chunk size.
 
 ### Frontend Setup
 
@@ -134,6 +140,9 @@ The frontend application serves as the primary interface for user interaction an
    ```bash
    npm install
    ```
+
+3. **Point it at the backend (optional)**
+   The app calls `http://localhost:8000` by default. To use another address, such as your ngrok URL, copy `.env.example` to `.env` and set `REACT_APP_API_URL`.
 
 4. **Run the frontend development server**
    ```bash
@@ -152,8 +161,9 @@ The frontend application serves as the primary interface for user interaction an
 ### Uploading Documents
 
 1. **Navigate to upload section**: Click on the "Document Upload Tab"
-2. **Select a document**: Click "Browse" or "Choose File" to select documents (PDF, TXT, DOCX)
-3. **Initiate upload**: Click the "Upload" button
+2. **Enter the admin key**: Paste the key the backend notebook printed
+3. **Select a document**: Click "Choose File" to select a document (PDF, DOCX, TXT, CSV or JSON, up to 10 MB)
+4. **Initiate upload**: Click the "Upload" button. The page says when the document has been added, or why it couldn't be
 
 ## 9. Future Enhancements
 

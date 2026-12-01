@@ -82,6 +82,29 @@
   text-align: center;
 }
 
+.success-message {
+  color: #2e7d32;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.admin-key-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+  max-width: 300px;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.admin-key-field input {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #757575;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
 .progress-bar {
   width: 100%;
   max-width: 300px;

@@ -6,38 +6,26 @@ const AppContext = createContext();
 
 export function AppProvider({ children }) {
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState(null);
 
-  // Upload a file
-  const uploadFile = async (file) => {
+  // Upload a file. Resolves with the server's result ({ filename, status, ... });
+  // throws an Error explaining what went wrong if it fails.
+  const uploadFile = async (file, adminKey) => {
     setIsLoading(true);
     try {
       const formData = new FormData();
       formData.append('file', file);
-      
-      const response = await api.addDocument(formData);
-      if (response && response.success) {
-        return true;
-      }
-      throw new Error('Failed to upload file');
-    } catch (err) {
-      console.error('Error uploading file:', err);
-      setError('Failed to upload file');
-      return false;
+
+      return await api.addDocument(formData, adminKey);
     } finally {
       setIsLoading(false);
     }
   };
 
-  const clearError = () => setError(null);
-
   return (
     <AppContext.Provider
       value={{
         isLoading,
-        error,
         uploadFile,
-        clearError,
       }}
     >
       {children}

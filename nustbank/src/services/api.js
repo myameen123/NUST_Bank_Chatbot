@@ -1,65 +1,70 @@
 // src/services/api.js
-const API_BASE_URL = 'https:localhost.com:8000';
+
+// Where the FastAPI backend runs. To use another address (your ngrok URL, for
+// example), set REACT_APP_API_URL in nustbank/.env and restart `npm start`.
+const API_BASE_URL = (process.env.REACT_APP_API_URL || 'http://localhost:8000').replace(/\/+$/, '');
 
 const defaultHeaders = {
   'Accept': 'application/json',
   'Content-Type': 'application/json',
 };
 
-const api = {
-  addDocument: async (formData) => {
+// Calls the backend and returns the parsed JSON. Throws an Error whose message
+// says what went wrong, using FastAPI's `detail` when the server sends one.
+async function request(path, options) {
+  let response;
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, options);
+  } catch {
+    throw new Error(`Couldn't reach the server at ${API_BASE_URL}. Is the backend running?`);
+  }
+
+  if (!response.ok) {
+    let message = `Request failed (HTTP ${response.status})`;
     try {
-      console.log('Adding document...');
-      const response = await fetch(`${API_BASE_URL}/vector-db/add-document`, {
-        method: 'POST',
-        body: formData,
-      });
-      
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+      const body = await response.json();
+      if (typeof body.detail === 'string') {
+        message = body.detail;
       }
-      
-      const data = await response.json();
-      console.log('Add Document Response:', data);
-      return {
-        success: true,
-        file_id: data.file_id,
-        filename: data.filename,
-        size: data.size,
-        status: data.status
-      };
-    } catch (error) {
-      console.error('Error adding document:', error);
-      throw error;
+    } catch {
+      // The error body wasn't JSON; keep the generic message
     }
+    throw new Error(message);
+  }
+
+  return response.json();
+}
+
+const api = {
+  // adminKey is the key the backend notebook prints; adding documents needs it
+  addDocument: async (formData, adminKey) => {
+    const data = await request('/vector-db/add-document', {
+      method: 'POST',
+      headers: { 'X-API-Key': adminKey },
+      body: formData,
+    });
+    return {
+      success: true,
+      file_id: data.file_id,
+      filename: data.filename,
+      size: data.size,
+      status: data.status
+    };
   },
 
   sendMessage: async (message) => {
-    try {
-      console.log('Sending message:', message);
-      const response = await fetch(`${API_BASE_URL}/chat`, {
-        method: 'POST',
-        headers: defaultHeaders,
-        body: JSON.stringify({
-          query: message,
-          history: [] // Add chat history if needed
-        }),
-      });
-      
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-      
-      const data = await response.json();
-      console.log('Chat Response:', data);
-      return {
-        response: data.answer,
-        sources: data.sources || []
-      };
-    } catch (error) {
-      console.error('Error sending message:', error);
-      throw error;
-    }
+    const data = await request('/chat', {
+      method: 'POST',
+      headers: defaultHeaders,
+      body: JSON.stringify({
+        query: message,
+        history: [] // Add chat history if needed
+      }),
+    });
+    return {
+      response: data.answer,
+      sources: data.sources || []
+    };
   },
 };
 
