@@ -1,0 +1,362 @@
+[
+  {
+    "id": "a01",
+    "kind": "answerable",
+    "question": "How much money do I need to open a Little Champs account for my son?",
+    "pair_id": 15,
+    "reference": "The minimum initial deposit required to open a 'Little Champs Account' is Rs. 100/-."
+  },
+  {
+    "id": "a02",
+    "kind": "answerable",
+    "question": "What's the most I can transfer in one day from a Little Champs account?",
+    "pair_id": 17,
+    "reference": "The daily funds transfer limit for the 'Little Champs Account' is Rs. 100,000/-."
+  },
+  {
+    "id": "a03",
+    "kind": "answerable",
+    "question": "How much cash can be taken out of an ATM each day with a Little Champs account?",
+    "pair_id": 18,
+    "reference": "The daily ATM withdrawal limit for the 'Little Champs Account' is Rs. 25,000/-."
+  },
+  {
+    "id": "a04",
+    "kind": "answerable",
+    "question": "What is the daily limit for card payments at shops on a Little Champs account?",
+    "pair_id": 19,
+    "reference": "The daily POS limit for the 'Little Champs Account' is Rs. 50,000/-."
+  },
+  {
+    "id": "a05",
+    "kind": "answerable",
+    "question": "Who is the Little Champs Account meant for?",
+    "pair_id": 14,
+    "reference": "The 'Little Champs Account' is specifically designed for minors (individuals below the age of 18 years)."
+  },
+  {
+    "id": "a06",
+    "kind": "answerable",
+    "question": "How much does the free education insurance on a Little Champs account pay out, and when?",
+    "pair_id": 21,
+    "reference": "Free education insurance of Rs. 5,000/- per month for 5 years on savings account & Rs. 10,000 per month for 5 years on current account is available in case of the death of the guardian."
+  },
+  {
+    "id": "a07",
+    "kind": "answerable",
+    "question": "Does a Little Champs account come with a free cheque book?",
+    "pair_id": 16,
+    "reference": "Yes, a free first chequebook is provided with the 'Little Champs Account'."
+  },
+  {
+    "id": "a08",
+    "kind": "answerable",
+    "question": "Can I open a NUST Asaan Account if I already bank with NUST?",
+    "pair_id": 26,
+    "reference": "Resident Pakistani individuals who do not maintain/have any other account (single or joint) in NUST Bank Limited are eligible to open the NAA in Pak rupees as a single/joint account."
+  },
+  {
+    "id": "a09",
+    "kind": "answerable",
+    "question": "Do I have to keep a minimum balance in an Asaan Account?",
+    "pair_id": 28,
+    "reference": "The account can be opened with Rs. 100/- and there is no minimum balance requirement."
+  },
+  {
+    "id": "a10",
+    "kind": "answerable",
+    "question": "How old do I have to be to open a Waqaar account?",
+    "pair_id": 33,
+    "reference": "The minimum age to qualify for opening a 'NUST Waqaar Account' is 55 years. In case of a joint account, the primary account holder must satisfy the age criteria."
+  },
+  {
+    "id": "a11",
+    "kind": "answerable",
+    "question": "What is the least I can deposit to open a Waqaar savings account, and a Waqaar term deposit?",
+    "pair_id": 38,
+    "reference": "The minimum deposit for opening a 'NUST Waqaar - Savings account' is Rs. 1,000, and the minimum deposit for opening a 'NUST Waqaar - Term Deposit account' is Rs. 25,000."
+  },
+  {
+    "id": "a12",
+    "kind": "answerable",
+    "question": "How often is profit paid on a Waqaar savings account, and at what rate?",
+    "pair_id": 34,
+    "reference": "For the Savings category of the 'NUST Waqaar Account', the profit payment frequency is monthly, and the profit rate is 19.00%."
+  },
+  {
+    "id": "a13",
+    "kind": "answerable",
+    "question": "Which currency is the Waqaar account held in?",
+    "pair_id": 37,
+    "reference": "The currency for the 'NUST Waqaar Account' is PKR."
+  },
+  {
+    "id": "a14",
+    "kind": "answerable",
+    "question": "Do I need an opening deposit for the PakWatan Remittance Account?",
+    "pair_id": 41,
+    "reference": "There is no initial deposit requirement and no minimum balance requirement for the 'PakWatan Remittance Account'."
+  },
+  {
+    "id": "a15",
+    "kind": "answerable",
+    "question": "What profit does the PakWatan Remittance Account pay, and how often?",
+    "pair_id": 46,
+    "reference": "The profit rate offered on the 'PakWatan Remittance Account' is 19.00% per annum, and profit payment is monthly based on monthly average balance."
+  },
+  {
+    "id": "a16",
+    "kind": "answerable",
+    "question": "What extra benefits come with a PakWatan Remittance Account?",
+    "pair_id": 44,
+    "reference": "Other benefits include WHT exemption on cash withdrawal on home remittances received from abroad, and the customer may also be eligible for personal finance, credit cards and auto finance after six months of satisfactory relationship (subject to bank's policy)."
+  },
+  {
+    "id": "a17",
+    "kind": "answerable",
+    "question": "I'm a Pakistani living abroad. Which NUST account can I open?",
+    "pair_id": 49,
+    "reference": "Yes, Roshan Digital Account is specifically designed for individual Non-Resident Pakistanis (NRPs) seeking to undertake banking, payment and investment activities in Pakistan."
+  },
+  {
+    "id": "a18",
+    "kind": "answerable",
+    "question": "Does the Roshan Digital Account need an initial deposit?",
+    "pair_id": 50,
+    "reference": "There is no initial deposit requirement and no minimum balance requirement for the Roshan Digital Account."
+  },
+  {
+    "id": "a19",
+    "kind": "answerable",
+    "question": "How much profit does the Roshan Digital Account pay, and how often?",
+    "pair_id": 56,
+    "reference": "The profit payment is monthly, and the profit rate is 19.00% per annum."
+  },
+  {
+    "id": "a20",
+    "kind": "answerable",
+    "question": "Is Zakat or withholding tax deducted from Roshan Digital Account profit?",
+    "pair_id": 58,
+    "reference": "Zakat and WHT taxes on profit are not applicable on RDA account."
+  },
+  {
+    "id": "a21",
+    "kind": "answerable",
+    "question": "Apart from non-resident Pakistanis, who can open a Roshan Digital Account?",
+    "pair_id": 55,
+    "reference": "NRPs, OPF Members, Foreign Nationals having Pakistan Origin Card (POC), Pakistani Nationals having declared Assets abroad, and Govt. Employees & Officials posted abroad can open a Roshan Digital Account."
+  },
+  {
+    "id": "a22",
+    "kind": "answerable",
+    "question": "What is the web address to apply for a Roshan Digital Account?",
+    "pair_id": 54,
+    "reference": "The NUST Bank Web Portal Link for RDA is https://secureportal.NUSTbank.com/rda/."
+  },
+  {
+    "id": "a23",
+    "kind": "answerable",
+    "question": "Is there a minimum balance for the Value Plus Current Account?",
+    "pair_id": 62,
+    "reference": "There are no opening balance requirements and no minimum monthly average balance requirements. Allocation of lockers is also available upon availability."
+  },
+  {
+    "id": "a24",
+    "kind": "answerable",
+    "question": "What average balance must I keep in a Value Plus Business Account to get the free services?",
+    "pair_id": 67,
+    "reference": "The minimum monthly average balance required is Rs. 25,000/-."
+  },
+  {
+    "id": "a25",
+    "kind": "answerable",
+    "question": "How much do I need to keep on average in the Value Premium Business Account for its free facilities?",
+    "pair_id": 73,
+    "reference": "The minimum monthly average balance required is Rs. 100,000/-."
+  },
+  {
+    "id": "a26",
+    "kind": "answerable",
+    "question": "Which kinds of businesses is the Value Plus Business Account aimed at?",
+    "pair_id": 68,
+    "reference": "The target market is general partnerships and small enterprises."
+  },
+  {
+    "id": "a27",
+    "kind": "answerable",
+    "question": "Is there a minimum opening balance for the NUST Special Deposit Account?",
+    "pair_id": 77,
+    "reference": "There is no minimum monthly average balance requirement and no minimum opening balance requirement for the 'NUST Special Deposit Account'."
+  },
+  {
+    "id": "a28",
+    "kind": "answerable",
+    "question": "What rate does the NUST Special Deposit Account pay, and how is profit calculated?",
+    "pair_id": 78,
+    "reference": "The profit payment for the 'NUST Special Deposit Account (ASDA)' can be monthly or semi-annually, and the profit rate is 19.00% per annum. The profit is calculated on the monthly average balance."
+  },
+  {
+    "id": "a29",
+    "kind": "answerable",
+    "question": "In which currencies can I open a PLS account, and how much do I need to open one?",
+    "pair_id": 82,
+    "reference": "The main features include being offered in LCY (PKR) & FCY (USD, GBP, EUR, JPY & AED), an account opening deposit of Rs. 100 for LCY or US $500 or equivalent for FCY, debit card issuance against LCY account, profit calculation on monthly average balance, and a semi-annual profit payment frequency."
+  },
+  {
+    "id": "a30",
+    "kind": "answerable",
+    "question": "What rate do I get on a 29-day Short Notice Deposit Receipt?",
+    "pair_id": 5,
+    "reference": "For a 'Short Notice Deposit Receipt (SNDR)' with a tenor of 29 days, the maturity is at 29 days, and the profit rate is 16.50%."
+  },
+  {
+    "id": "a31",
+    "kind": "answerable",
+    "question": "If I put my money in a term deposit for a year, what profit rate will I get?",
+    "pair_id": 6,
+    "reference": "For a 'Term Deposit' with a tenor of one year, the profit rate at maturity is 17.50%."
+  },
+  {
+    "id": "a32",
+    "kind": "answerable",
+    "question": "What does a three-year NUST Maximiser term deposit pay with monthly profit?",
+    "pair_id": 10,
+    "reference": "The monthly profit rate for the 'NUST Maximiser - Term Deposit' with a tenor of three years is 17.75%."
+  },
+  {
+    "id": "a33",
+    "kind": "answerable",
+    "question": "What rate does a five-year Sahar term deposit with monthly profit earn?",
+    "pair_id": 11,
+    "reference": "For the 'NUST Sahar - Term Deposit' with a tenor of five years and monthly profit payment, the profit rate is 13.25%."
+  },
+  {
+    "id": "a34",
+    "kind": "answerable",
+    "question": "What profit do GBP savings accounts earn?",
+    "pair_id": 12,
+    "reference": "According to the 'FCY' section, the profit rate for Savings Accounts in GBP is 0.25%."
+  },
+  {
+    "id": "a35",
+    "kind": "answerable",
+    "question": "From what date do the indicative profit rates apply?",
+    "pair_id": 13,
+    "reference": "The effective date for these indicative profit rates is July 1st, 2024."
+  },
+  {
+    "id": "a36",
+    "kind": "answerable",
+    "question": "How much can I send in a day using the mobile banking app?",
+    "pair_id": 87,
+    "reference": "Yes, 1 million is the current daily limit. Transfer limits vary based on your account type. Check the “Limits” section in the app for specifics on daily transfer limits."
+  },
+  {
+    "id": "a37",
+    "kind": "answerable",
+    "question": "How do I raise my funds transfer limit in the app?",
+    "pair_id": 88,
+    "reference": "To change your funds, transfer limit, go to the “My profile” section and select “Manage Limit” in the app, then select “Change FT/IBFT” limits."
+  },
+  {
+    "id": "a38",
+    "kind": "answerable",
+    "question": "I've forgotten my app password. How do I get back in?",
+    "pair_id": 93,
+    "reference": "Tap on 'Forgot Password' on the login screen. Follow the steps to reset your password using your registered mobile number and verification details."
+  },
+  {
+    "id": "a39",
+    "kind": "answerable",
+    "question": "Can I log in to the NUST app with my fingerprint?",
+    "pair_id": 97,
+    "reference": "Yes, biometric login is supported. You can enable it under the 'Profile' section by turning on 'Fingerprint Login' for faster and secure access."
+  },
+  {
+    "id": "a40",
+    "kind": "answerable",
+    "question": "Can I use the NUST mobile app in Urdu?",
+    "pair_id": 101,
+    "reference": "Currently, the NUST mobile app supports English only. Multilingual support is being considered for future updates."
+  },
+  {
+    "id": "u01",
+    "kind": "unanswerable",
+    "question": "What markup rate does NUST4Car charge on auto finance?",
+    "pair_id": null,
+    "reference": null,
+    "why": "NUST4Car is named, with no rates."
+  },
+  {
+    "id": "u02",
+    "kind": "unanswerable",
+    "question": "What is the credit limit on the NUST Master Card?",
+    "pair_id": null,
+    "reference": null,
+    "why": "NUST Master Card is named, with no limits."
+  },
+  {
+    "id": "u03",
+    "kind": "unanswerable",
+    "question": "What profit rate does a six-month term deposit earn?",
+    "pair_id": null,
+    "reference": null,
+    "why": "Rates are given for other tenors, not six months."
+  },
+  {
+    "id": "u04",
+    "kind": "unanswerable",
+    "question": "How much can I borrow with NUST Personal Finance?",
+    "pair_id": null,
+    "reference": null,
+    "why": "Personal Finance is named, with no amounts."
+  },
+  {
+    "id": "u05",
+    "kind": "unanswerable",
+    "question": "What are NUST Bank's branch timings on Saturday?",
+    "pair_id": null,
+    "reference": null,
+    "why": "Branch timings aren't covered."
+  },
+  {
+    "id": "u06",
+    "kind": "unanswerable",
+    "question": "What is NUST Bank's SWIFT code?",
+    "pair_id": null,
+    "reference": null,
+    "why": "SWIFT codes aren't covered."
+  },
+  {
+    "id": "u07",
+    "kind": "unanswerable",
+    "question": "How do I apply for the Prime Minister Youth Business Loan at NUST Bank?",
+    "pair_id": null,
+    "reference": null,
+    "why": "The scheme is named, with no steps."
+  },
+  {
+    "id": "u08",
+    "kind": "unanswerable",
+    "question": "What does a cheque book cost on the Current Deposit Account?",
+    "pair_id": null,
+    "reference": null,
+    "why": "The account is named, with no charges."
+  },
+  {
+    "id": "u09",
+    "kind": "unanswerable",
+    "question": "Does NUST Bank offer loans against gold?",
+    "pair_id": null,
+    "reference": null,
+    "why": "Gold loans aren't covered."
+  },
+  {
+    "id": "u10",
+    "kind": "unanswerable",
+    "question": "What is the maximum amount I can get under NUST Imarat Finance?",
+    "pair_id": null,
+    "reference": null,
+    "why": "Imarat Finance is named, with no limits."
+  }
+]

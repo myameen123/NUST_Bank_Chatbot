@@ -18,8 +18,9 @@ The project has three parts:
 6. [API reference](#api-reference)
 7. [Using the app](#using-the-app)
 8. [Testing](#testing)
-9. [Project structure](#project-structure)
-10. [Future work](#future-work)
+9. [Evaluation](#evaluation)
+10. [Project structure](#project-structure)
+11. [Future work](#future-work)
 
 ## Features
 
@@ -183,7 +184,7 @@ The first part of the project adapted Phi-3.5-mini to NUST Bank's products:
    - 1 epoch, batch size 8, learning rate 2e-4, on a Tesla T4
 3. The adapter is published on the Hugging Face Hub as [Vishal-Sagar/Finetuned-Phi3.5-Mini-Bank](https://huggingface.co/Vishal-Sagar/Finetuned-Phi3.5-Mini-Bank). The notebook ends with a Gradio chat demo of it.
 
-To answer with the fine-tuned model, set `USE_FINETUNED_MODEL = True` in the backend's model cell. Retrieval works the same way: the fine-tuned model also answers from the retrieved chunks.
+To answer with the fine-tuned model, set `USE_FINETUNED_MODEL = True` in the backend's model cell. Retrieval works the same way: the fine-tuned model also answers from the retrieved chunks. To compare the two models, see [Evaluation](#evaluation).
 
 ## Tech stack
 
@@ -397,6 +398,52 @@ CI=true npm test      # run once
 
 The backend has no automated tests yet. Its endpoints can be tried from the interactive docs at `http://localhost:8000/docs`.
 
+## Evaluation
+
+[Evaluation/Model_Evaluation.ipynb](Evaluation/Model_Evaluation.ipynb) compares the base model with the fine-tune on the same questions.
+
+```mermaid
+flowchart LR
+    qs["eval_set.json<br/>50 questions"] --> base["Base model<br/>Phi-3.5-mini"]
+    qs --> ft["Fine-tuned<br/>LoRA adapter"]
+    base --> withR["With retrieval<br/>through /chat"]
+    base --> withoutR["Without<br/>retrieval,<br/>question only"]
+    ft --> withR
+    ft --> withoutR
+    withR --> score["Score each answer<br/>against its<br/>reference"]
+    withoutR --> score
+    score --> out["results/<br/>summary.md<br/>answers.csv"]
+```
+
+**The questions** are in [Evaluation/eval_set.json](Evaluation/eval_set.json):
+
+- **40 answerable:** questions from [gpt_qa.json](gpt_qa.json), reworded the way a customer might ask them, such as "How old do I have to be to open a Waqaar account?". Each one's reference answer is the matching pair's answer.
+- **10 unanswerable:** banking questions the knowledge base doesn't cover, such as NUST4Car's markup rate or NUST Bank's SWIFT code. The right reply is to say so.
+
+**Each model answers every question twice:**
+
+- **With retrieval**, through the backend's own `/chat` endpoint. The notebook loads the backend's code from `Rag_Part.ipynb`, so the prompt, retrieval settings, guardrails and model loading are the chatbot's own, and the fine-tune runs in 4-bit as it does there.
+- **Without retrieval:** the question on its own, which shows what each model learned by itself.
+
+Retrieval is the same for both models. It finds the right pair for 38 of the 40 answerable questions. Every unanswerable question also retrieves some banking text, so declining is up to the model.
+
+**The scores:**
+
+| Score | What it measures |
+| --- | --- |
+| Token F1 | How much the answer's words overlap the reference's, from 0 to 1 |
+| ROUGE-L | The longest run of words the answer shares with the reference, in order, from 0 to 1 |
+| Similarity | Cosine similarity of the answer's and reference's all-MiniLM-L6-v2 embeddings, from 0 to 1, which also credits rewording |
+| Reference figures | The share of the reference's rates, limits and amounts that appear in the answer |
+| Answerable questions answered | The share of answerable questions the model didn't decline |
+| Unanswerable questions declined | The share of unanswerable questions where the model said it didn't have the information |
+| Words and seconds per answer | Average answer length and time |
+
+**To run it**, open the notebook in Colab, choose **Runtime → Change runtime type → T4 GPU**, uncomment the lines that clone the project in the first cell, and click **Run all**. For a quick trial, set `LIMIT = 3` in the settings cell. The notebook writes:
+
+- `Evaluation/results/summary.md`: a table comparing the four runs
+- `Evaluation/results/answers.csv`: every answer with its scores
+
 ## Project structure
 
 ```text
@@ -405,6 +452,10 @@ NUST_Bank_Chatbot/
 ├── requirements.txt            # Backend Python packages (pinned versions)
 ├── gpt_qa.json                 # 102 NUST Bank Q&A pairs to upload to the knowledge base
 ├── images/                     # Screenshots used in this README
+├── Evaluation/
+│   ├── Model_Evaluation.ipynb  # Compares the base and fine-tuned models
+│   ├── eval_set.json           # 50 questions: 40 answerable, 10 not covered
+│   └── results/                # Written by the notebook: summary.md, answers.csv
 ├── Part-1 Finetuning/
 │   ├── NUST Bank-Product-Knowledge.xlsx            # Source product data
 │   ├── QA_Extraction_Initial_finetuning_Data.ipynb # Excel sheets to Q&A pairs with Gemini
@@ -433,7 +484,6 @@ NUST_Bank_Chatbot/
 - Streaming answers as they are written
 - A document list in the Documents tab, with delete
 - Staff accounts instead of one shared key
-- An evaluation set comparing the base and fine-tuned models
 - Docker images and a cloud deployment, with logging and monitoring
 
 ## Support
