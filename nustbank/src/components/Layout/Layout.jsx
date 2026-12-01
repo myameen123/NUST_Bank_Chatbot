@@ -17,13 +17,13 @@ function Layout({ children }) {
             to="/"
             className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}
           >
-            Documents
+            Banking Assistant
           </Link>
           <Link
-            to="/chat"
-            className={`nav-link ${location.pathname === '/chat' ? 'active' : ''}`}
+            to="/files"
+            className={`nav-link ${location.pathname === '/files' ? 'active' : ''}`}
           >
-            Banking Assistant
+            Documents
           </Link>
         </div>
       </nav>

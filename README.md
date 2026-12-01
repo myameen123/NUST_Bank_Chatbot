@@ -102,7 +102,7 @@ The frontend application serves as the primary interface for user interaction an
 ## 7. Setup and Installation
 
 ### Prerequisites
-- **Python 3.8+**: For Backend/RAG system
+- **Python 3.10+**: For Backend/RAG system (tested with 3.11)
 - **Node.js & npm**: For Frontend application
 - **Git**: For repository cloning
 
@@ -120,6 +120,13 @@ The frontend application serves as the primary interface for user interaction an
    source venv/bin/activate  # On Windows: venv\Scripts\activate
    ```
 
+3. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+   The notebook's install cells pin the same versions, so on Colab you can skip this step.
+
 4. **Run notebook**
    Run all the cells of `Rag_Part.ipynb`. The configuration cell prints an **admin upload key**: the frontend needs it to add documents. To keep the same key between runs, set the `ADMIN_API_KEY` environment variable before starting.
 
@@ -128,6 +135,8 @@ The frontend application serves as the primary interface for user interaction an
    To answer with the team's fine-tuned model instead of the base Phi-3.5, set `USE_FINETUNED_MODEL = True` in the model cell (needs a CUDA GPU).
 
    If you have a `chromadb/` folder from an earlier run, delete it and upload your documents again, so they are re-indexed with the current chunk size.
+
+   The server starts in the last cell and runs on `http://localhost:8000`. To reach it through ngrok instead (for example on Colab), add your token to the ngrok cells and uncomment them.
 
 ### Frontend Setup
 
@@ -149,18 +158,23 @@ The frontend application serves as the primary interface for user interaction an
    npm start
    ```
 
+5. **Run the tests (optional)**
+   ```bash
+   npm test
+   ```
+
 ## 8. Usage Guide
 
 ### Interacting with the Chatbot
 
-1. **Access the application**: Navigate to `http://localhost:3000` in your web browser
+1. **Access the application**: Navigate to `http://localhost:3000` in your web browser. It opens on the Banking Assistant
 2. **Enter your query**: Type your banking-related question in the input field
 3. **Submit the query**: Press Enter or click the "Send" button
-4. **Receive response**: View the AI-generated response in the chat window
+4. **Receive response**: View the AI-generated response in the chat window, with the documents it came from. You can ask follow-up questions: the last few messages are sent along with each question
 
 ### Uploading Documents
 
-1. **Navigate to upload section**: Click on the "Document Upload Tab"
+1. **Navigate to upload section**: Click the "Documents" tab
 2. **Enter the admin key**: Paste the key the backend notebook printed
 3. **Select a document**: Click "Choose File" to select a document (PDF, DOCX, TXT, CSV or JSON, up to 10 MB)
 4. **Initiate upload**: Click the "Upload" button. The page says when the document has been added, or why it couldn't be
@@ -193,9 +207,11 @@ The frontend application serves as the primary interface for user interaction an
 ```
 NUST_Bank_Chatbot/
 ├── nustbank/                 # Frontend React application
-├── PArt-1-Finetuning/        # Finetuning of the model for domain adaption
-├── RAG_Part.ipynb            # RAG & backend
-├── README.md                # Project documentation
+├── Part-1 Finetuning/        # Finetuning of the model for domain adaption
+├── Rag_Part.ipynb            # RAG & backend
+├── requirements.txt          # Backend Python packages (pinned)
+├── gpt_qa.json               # Bank Q&A pairs to upload to the knowledge base
+├── README.md                 # Project documentation
 ```
 
 ## Support

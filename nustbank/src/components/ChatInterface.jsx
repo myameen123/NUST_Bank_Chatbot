@@ -3,9 +3,23 @@ import { useApp } from '../contexts/AppContext';
 import api from '../services/api';
 import '../styles/ChatInterface.css';
 
+// How many earlier messages go with each question, so follow-up questions
+// have context. Keep in step with MAX_HISTORY_MESSAGES in Rag_Part.ipynb.
+const HISTORY_LENGTH = 6;
+
+// Earlier user and bot messages, in the shape the backend expects
+function toHistory(messages) {
+  return messages
+    .filter((message) => message.type === 'user' || message.type === 'bot')
+    .slice(-HISTORY_LENGTH)
+    .map((message) => ({
+      role: message.type === 'user' ? 'user' : 'assistant',
+      content: message.content,
+    }));
+}
+
 function ChatInterface() {
-  const { isLoading } = useApp();
-  const [messages, setMessages] = useState([]);
+  const { chatMessages: messages, setChatMessages: setMessages } = useApp();
   const [inputMessage, setInputMessage] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef(null);
@@ -20,11 +34,13 @@ function ChatInterface() {
 
   const handleSendMessage = async (e) => {
     e.preventDefault();
-    if (!inputMessage.trim()) return;
+    if (!inputMessage.trim() || isTyping) return;
 
+    const question = inputMessage;
+    const history = toHistory(messages);
     const userMessage = {
       type: 'user',
-      content: inputMessage,
+      content: question,
       timestamp: new Date().toISOString(),
     };
 
@@ -33,10 +49,8 @@ function ChatInterface() {
     setIsTyping(true);
 
     try {
-      console.log('Sending message to API:', inputMessage);
-      const data = await api.sendMessage(inputMessage);
-      console.log('Received response from API:', data);
-      
+      const data = await api.sendMessage(question, history);
+
       if (!data || !data.response) {
         throw new Error('Invalid response from server');
       }
@@ -44,6 +58,7 @@ function ChatInterface() {
       const botMessage = {
         type: 'bot',
         content: data.response,
+        sources: data.sources,
         timestamp: new Date().toISOString(),
       };
 
@@ -96,6 +111,11 @@ function ChatInterface() {
               className={`message ${message.type} ${message.type === 'error' ? 'error' : ''}`}
             >
               <div className="message-content">{message.content}</div>
+              {message.sources?.length > 0 && (
+                <div className="message-sources">
+                  Sources: {message.sources.join(', ')}
+                </div>
+              )}
               <div className="message-timestamp">
                 {new Date(message.timestamp).toLocaleTimeString()}
               </div>
@@ -120,18 +140,17 @@ function ChatInterface() {
           value={inputMessage}
           onChange={(e) => setInputMessage(e.target.value)}
           placeholder="Type your message..."
-          disabled={isLoading}
+          aria-label="Your question"
         />
-        <button 
-          type="submit" 
-          disabled={isLoading || !inputMessage.trim()}
-          className={isLoading ? 'disabled' : ''}
+        <button
+          type="submit"
+          disabled={isTyping || !inputMessage.trim()}
         >
-          {isLoading ? 'Sending...' : 'Send'}
+          {isTyping ? 'Sending...' : 'Send'}
         </button>
       </form>
     </div>
   );
 }
 
-export default ChatInterface; 
+export default ChatInterface;

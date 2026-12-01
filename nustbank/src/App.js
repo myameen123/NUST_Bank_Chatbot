@@ -12,9 +12,9 @@ function App() {
       <Router>
         <Layout>
           <Routes>
-            <Route path="/" element={<FilesPage />} />
-            <Route path="/chat" element={<ChatPage />} />
-            <Route path="*" element={<FilesPage />} />
+            <Route path="/" element={<ChatPage />} />
+            <Route path="/files" element={<FilesPage />} />
+            <Route path="*" element={<ChatPage />} />
           </Routes>
         </Layout>
       </Router>

@@ -52,13 +52,14 @@ const api = {
     };
   },
 
-  sendMessage: async (message) => {
+  // history: earlier messages as [{ role: 'user' | 'assistant', content }]
+  sendMessage: async (message, history = []) => {
     const data = await request('/chat', {
       method: 'POST',
       headers: defaultHeaders,
       body: JSON.stringify({
         query: message,
-        history: [] // Add chat history if needed
+        history,
       }),
     });
     return {

@@ -1,20 +1,8 @@
 // src/pages/ChatPage.jsx
 import React from 'react';
 import ChatInterface from '../components/ChatInterface';
-import { useApp } from '../contexts/AppContext';
 
 function ChatPage() {
-  const { isModelLoaded, isLoading } = useApp();
-
-  if (isLoading) {
-    return (
-      <div className="loading-container">
-        <div className="loading-spinner"></div>
-        <p>Initializing Banking Assistant...</p>
-      </div>
-    );
-  }
-
   return (
     <div className="chat-page">
       <h1 className="page-title">Banking Assistant</h1>
@@ -30,7 +18,7 @@ function ChatPage() {
           <li>How do I report a lost card?</li>
         </ul>
       </div>
-      <ChatInterface isModelLoaded={isModelLoaded} />
+      <ChatInterface />
     </div>
   );
 }
