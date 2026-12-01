@@ -19,8 +19,7 @@ The project has three parts:
 7. [Using the app](#using-the-app)
 8. [Testing](#testing)
 9. [Project structure](#project-structure)
-10. [Limitations](#limitations)
-11. [Future work](#future-work)
+10. [Future work](#future-work)
 
 ## Features
 
@@ -426,17 +425,6 @@ NUST_Bank_Chatbot/
         ├── services/api.js     # Calls to the backend
         └── styles/
 ```
-
-## Limitations
-
-- **One shared admin key.** There are no user accounts, and the key is printed in the notebook's output.
-- **Documents can't be removed.** There is no way to delete one document. To remove one, delete `chromadb/` and upload the others again. An edited file counts as a new file, so re-uploading it keeps the old version as well.
-- **No OCR.** Scanned PDFs have no text layer, so they are refused.
-- **Pattern-based guardrails.** They catch common phrasings, not every rewording, and the personal-data patterns cover Pakistani formats only.
-- **No streaming.** A reply appears once the model has finished writing it.
-- **Conversations live in the browser.** They are lost when the page reloads.
-- **No evaluation.** `qa_pairs.json`, the fine-tuning data, isn't in the repository, and nothing yet compares the base and fine-tuned models' answers.
-- **A prototype.** The backend runs as a single notebook process, not as a production deployment.
 
 ## Future work
 
